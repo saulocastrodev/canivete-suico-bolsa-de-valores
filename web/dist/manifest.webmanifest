@@ -1,0 +1,13 @@
+{
+  "name": "Ações com clareza",
+  "short_name": "Ações",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#f5f0e8",
+  "description": "Análise educativa de ações, carteira, fundamentos e notícias.",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/assets/netinvest-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

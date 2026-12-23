@@ -1,0 +1,55 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const assert = (condition: unknown, message: string) => { if (!condition) throw new Error(message); };
+const app = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf8");
+const css = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+
+assert(app.includes('side: "buy" | "sell"'), "o alvo de ordem rápida deve carregar o lado escolhido");
+assert(app.includes('"Comprar"'), "o menu do gráfico deve oferecer Comprar");
+assert(app.includes('"Vender"'), "o menu do gráfico deve oferecer Vender");
+assert(app.includes('onQuickOrder({ ticker, side:'), "as ações devem abrir o fluxo rápido do gráfico");
+assert(app.includes('setCockpitOrderSide(target.side)'), "a ação contextual deve selecionar o lado antes de abrir o modal");
+assert(css.includes(".cockpit-chart-context-menu button:focus-visible"), "as ações contextuais devem ter foco visível");
+assert(css.includes("max-width: min(240px, calc(100vw - 24px))"), "o menu contextual deve caber em telas estreitas");
+assert(app.includes('savedPlot?.kind ?? "candles"'), "o Cockpit deve abrir no padrão candles");
+assert(app.includes('`${preferenceKey}:v2`'), "preferências do gráfico devem usar uma chave versionada");
+assert(app.includes("lastPrice?: number | null"), "o gráfico deve receber o último preço validado");
+assert(app.includes("<ChartWithStudies candles={candles.slice(start, end)}"), "candles do Cockpit devem reutilizar o componente intraday");
+assert(app.includes('lastPrice={market.last_price}'), "o último preço deve ser propagado aos gráficos do Cockpit");
+assert(app.includes('"candles + volume"'), "o readout deve manter a legenda de candles e volume");
+assert(app.includes("cockpitOrderQuantityRef"), "o modal rápido deve controlar o foco da quantidade");
+assert(app.includes("Motivo da entrada"), "o modal rápido deve registrar o motivo da entrada");
+assert(app.includes("entry_reason:"), "a ordem rápida deve enviar o motivo da entrada");
+assert(app.includes("plan_id:"), "a ordem rápida deve enviar o plano quando houver");
+assert(app.includes("discipline_acknowledged: true"), "a ordem rápida deve registrar a confirmação de disciplina");
+assert(app.includes("setCockpitOrderReason(\"\")"), "o motivo deve ser limpo ao abrir uma nova ordem");
+assert(app.includes("Math.min(rect.width - menuWidth - 8"), "o menu contextual deve ser limitado à largura do gráfico");
+assert(app.includes("if (!cockpitPaperReady)"), "a ordem rápida deve respeitar o checklist antes de confirmar");
+assert(app.includes("canOpenPaperOrder(target.marketContext)"), "a ordem rápida deve revalidar o contexto no momento da confirmação");
+assert(app.includes("matchingPlan?.entry_reason"), "o modal deve reaproveitar o motivo do plano");
+assert(app.includes("event.key === \"Escape\""), "Escape deve fechar o menu contextual do gráfico");
+
+assert(app.includes("intraday-chart-context-menu"), "o gráfico do Estudo intraday deve renderizar seu menu contextual");
+assert(app.includes('source: "intraday"'), "a ação do Estudo intraday deve identificar a origem do gráfico");
+assert(app.includes("executePaperOrder(cockpitOrderSide"), "o modal do intraday deve reutilizar o fluxo protegido de paper trading");
+assert(app.includes("onQuickOrder?: OpenQuickOrder"), "o gráfico intraday deve aceitar a ação de ordem rápida");
+assert(app.includes("intraday-local-context-menu"), "o menu deve ser renderizado pelo componente visual do gráfico intraday");
+assert(app.includes("onContextMenu={(event) =>"), "o gráfico intraday deve capturar o botão direito diretamente");
+assert(app.includes("intradayQuickOrderDialog"), "o Estudo intraday deve ter um modal próprio fora do Cockpit");
+assert(app.includes("intradayOrderQuantityRef"), "o modal intraday deve exibir e focar a quantidade");
+assert(app.includes('quickOrder?.source === "intraday"'), "o modal intraday deve abrir somente para ordens do gráfico intraday");
+assert(app.includes("intradayQuickOrderDialog.current?.close()"), "o fluxo intraday deve fechar o modal após registrar a operação");
+assert(app.includes("chart-quick-actions"), "os gráficos devem exibir a barra de ações rápidas");
+assert(app.includes("chart-quick-buy"), "a barra deve exibir o atalho C de compra");
+assert(app.includes("chart-quick-sell"), "a barra deve exibir o atalho V de venda");
+assert(app.includes('aria-label="Comprar no paper trading"'), "o botão C deve ter rótulo acessível");
+assert(app.includes('aria-label="Vender no paper trading"'), "o botão V deve ter rótulo acessível");
+assert(app.includes("showQuickActions={false}"), "o gráfico intraday embutido no Cockpit não deve duplicar os atalhos");
+assert(css.includes(".chart-quick-actions"), "a barra de ações rápidas deve ter estilo");
+assert(css.includes(".chart-quick-buy"), "o botão de compra deve ter estilo semântico");
+assert(css.includes(".chart-quick-sell"), "o botão de venda deve ter estilo semântico");
+assert(css.includes(".cockpit-panel:has(.cockpit-suggestions)"), "o painel de acompanhamento deve ganhar prioridade quando o dropdown abrir");
+assert(css.includes(".cockpit-panel-content { overflow: visible; }"), "o conteúdo do acompanhamento não deve recortar o dropdown");
+
+console.log("cockpit quick order design tests passed");

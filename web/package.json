@@ -1,0 +1,28 @@
+{
+  "name": "acoes-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "npm run test:run",
+    "test:unit": "vitest run",
+    "test:legacy": "node scripts/run-legacy-tests.mjs",
+    "test:run": "npm run test:unit && npm run test:legacy",
+    "test:design": "node scripts/run-legacy-tests.mjs design-tests"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "vitest": "^5.1.2"
+  }
+}
